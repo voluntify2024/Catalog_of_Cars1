@@ -68,14 +68,6 @@ namespace Catalog_of_Cars1
 
         private void DeleteButton_Click(object sender, RoutedEventArgs e)
         {
-            var newCar = new Car { Brand = "New", Model = "Model", Year = DateTime.Now.Year, Type = CarType.Other, Price = 0 };
-            cars.Add(newCar);
-
-            RefreshDataGrid();
-        }
-
-        private void AddButton_Click(object sender, RoutedEventArgs e)
-        {
             if (CarsDataGrid.SelectedItem is Car car)
             {
                 var result = MessageBox.Show($"Are you sure you want to delete {car.Brand} {car.Model}?", "Deleting",
@@ -91,6 +83,14 @@ namespace Catalog_of_Cars1
             {
                 MessageBox.Show("Choose the auto for deliting!", "Error", MessageBoxButton.OK, MessageBoxImage.Warning);
             }
+        }
+
+        private void AddButton_Click(object sender, RoutedEventArgs e)
+        {
+            var newCar = new Car { Brand = "New", Model = "Model", Year = DateTime.Now.Year, Type = CarType.Other, Price = 0 };
+            cars.Add(newCar);
+
+            RefreshDataGrid();
         }
 
         private void RefreshDataGrid()
